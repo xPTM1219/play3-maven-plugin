@@ -30,3 +30,8 @@ mvn clean install
 ## License
 
 Apache License 2.0. See `LICENSE`.
+
+## References
+
+* [Play2 Maven plugin Github repo](https://github.com/play2-maven-plugin/play2-maven-plugin)
+* [Playframework Github](https://github.com/playframework/playframework)
