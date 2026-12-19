@@ -32,4 +32,55 @@ under the License.
     <name>Play! 3.x Provider for Play 3.0.x</name>
     <description>Play! 3.x Provider for Play 3.0.x</description>
 
+    <properties>
+        <play3.version>3.0.12</play3.version>
+        <twirl.version>2.0.9</twirl.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-routes-compiler_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework.twirl</groupId>
+            <artifactId>twirl-compiler_2.13</artifactId>
+            <version>${twirl.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mozilla</groupId>
+            <artifactId>rhino</artifactId>
+            <version>1.7R4</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.javascript</groupId>
+            <artifactId>closure-compiler</artifactId>
+            <version>v20140814</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>args4j</groupId>
+                    <artifactId>args4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.protobuf</groupId>
+                    <artifactId>protobuf-java</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.code.findbugs</groupId>
+                    <artifactId>jsr305</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>io.ebean</groupId>
+            <artifactId>ebean-agent</artifactId>
+            <version>19.6.0</version> <!-- version used by play-ebean 8.6.0 -->
+        </dependency>
+    </dependencies>
+
 </project>
