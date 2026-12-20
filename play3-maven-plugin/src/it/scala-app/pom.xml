@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.github.xptm1219.play3-maven-plugin.it</groupId>
+    <artifactId>scala-app</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Play! 3.x Scala Sample Application</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <scala.version>2.13.18</scala.version>
+        <play.version>3.0.12</play.version>
+        <play3.plugin.version>@project.version@</play3.plugin.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-server_2.13</artifactId>
+            <version>${play.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-guice_2.13</artifactId>
+            <version>${play.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-pekko-http-server_2.13</artifactId>
+            <version>${play.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-logback_2.13</artifactId>
+            <version>${play.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>${project.basedir}/app</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>${project.basedir}/conf</directory>
+            </resource>
+            <resource>
+                <directory>${project.basedir}/public</directory>
+                <targetPath>public</targetPath>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${play3.plugin.version}</version>
+                <configuration>
+                    <mainLang>scala</mainLang>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>play3-compile</id>
+                        <goals>
+                            <goal>routes-compile</goal>
+                            <goal>template-compile</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>play3-dist</id>
+                        <goals>
+                            <goal>dist</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>4.9.2</version>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>scala-compile-first</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
