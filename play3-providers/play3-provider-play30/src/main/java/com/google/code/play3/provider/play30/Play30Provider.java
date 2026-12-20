@@ -105,7 +105,7 @@ public class Play30Provider
     @Override
     public Play3Runner getRunner()
     {
-        return null;
+        return new Play30Runner();
     }
 
 }

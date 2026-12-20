@@ -45,12 +45,12 @@ under the License.
     </properties>
 
     <modules>
-        <module>play3-maven-plugin</module>
         <module>play3-provider-api</module>
         <module>play3-providers</module>
         <module>play3-source-position-mappers</module>
         <module>play3-source-watcher-api</module>
         <module>play3-source-watchers</module>
+        <module>play3-maven-plugin</module>
     </modules>
 
     <build>
@@ -102,8 +102,6 @@ under the License.
                         <extractors>
                             <extractor>java-annotations</extractor>
                         </extractors>
-                        <!-- Phase 1 has no mojos yet; remove when the mojos are added. -->
-                        <skipErrorNoDescriptorsFound>true</skipErrorNoDescriptorsFound>
                     </configuration>
                 </plugin>
 
@@ -111,6 +109,23 @@ under the License.
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-invoker-plugin</artifactId>
                     <version>3.6.0</version>
+                    <configuration>
+                        <projectsDirectory>${project.basedir}/src/it</projectsDirectory>
+                        <cloneProjectsTo>${project.build.directory}/it</cloneProjectsTo>
+                        <localRepositoryPath>${project.build.directory}/it-repo</localRepositoryPath>
+                        <goals>
+                            <goal>clean</goal>
+                            <goal>verify</goal>
+                        </goals>
+                        <filterProperties>
+                            <project.version>${project.version}</project.version>
+                        </filterProperties>
+                        <extraArtifacts>
+                            <extraArtifact>${project.groupId}:play3-provider-play30:${project.version}:jar</extraArtifact>
+                        </extraArtifacts>
+                        <showErrors>true</showErrors>
+                        <streamLogs>true</streamLogs>
+                    </configuration>
                 </plugin>
 
                 <plugin>
