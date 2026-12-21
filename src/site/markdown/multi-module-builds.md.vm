@@ -1,0 +1,11 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Multi-module builds
+
+Multi-module Maven builds just work.
+
+If you know how to build a multi-module project with Maven, you know how to build a multi-module
+Play! application.

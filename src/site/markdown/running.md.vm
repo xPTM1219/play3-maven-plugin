@@ -1,0 +1,116 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Running in development mode
+
+To run a project in development mode (`sbt run` equivalent), call
+
+```
+mvn play3:run
+```
+
+The application runs in the current (Maven) JVM process, there is no forking possibility.
+
+The project does not require building before running. The first build is executed on the first
+request.
+
+$h4 Debugging
+
+To allow remote debugging, call
+
+```
+mvnDebug play3:run
+```
+
+and attach a remote debugger from your IDE.
+
+$h4 Configuring build goals
+
+By default the `process-classes` phase is executed to build the project.
+This can be customized, for example to run tests on every reload. It can be done in three ways:
+
+a) by adding the `runGoals` parameter to the plugin configuration:
+
+```
+    <build>
+        ...
+        <plugins>
+            ....
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    ...
+                    <runGoals>test</runGoals>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
+
+b) by adding the `play3.runGoals` property to the project properties:
+
+```
+    <properties>
+        ...
+        <play3.runGoals>test</play3.runGoals>
+    </properties>
+```
+
+c) by adding `-Dplay3.runGoals` to the Maven call:
+
+```
+mvn play3:run -Dplay3.runGoals=test
+```
+
+$h3 Multi-module builds
+
+In a multi-module build the first `play3` module found is run.
+
+If this is not expected behaviour, the module to run can be specified using the `mainModule`
+plugin configuration parameter. The main module can be specified as:
+
+- `artifactId` or `:artifactId` - find the first module with the given artifactId,
+- `groupId:artifactId` - find the module with the given groupId and artifactId.
+
+For example, selecting a module with the `main-app` artifactId can be done in three ways:
+
+a) by adding the `mainModule` parameter to the plugin configuration:
+
+```
+    <build>
+        ...
+        <plugins>
+            ....
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    ...
+                    <mainModule>main-app</mainModule>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
+
+b) by adding the `play3.mainModule` property to the project properties:
+
+```
+    <properties>
+        ...
+        <play3.mainModule>main-app</play3.mainModule>
+    </properties>
+```
+
+c) by adding `-Dplay3.mainModule` to the Maven call:
+
+```
+mvn play3:run -Dplay3.mainModule=main-app
+```

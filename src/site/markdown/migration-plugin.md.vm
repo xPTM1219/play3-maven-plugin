@@ -1,0 +1,15 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Migration from previous plugin version
+
+Change the plugin version in project properties:
+
+```
+    <properties>
+        ...
+        <play3.plugin.version>${project.version}</play3.plugin.version>
+    </properties>
+```

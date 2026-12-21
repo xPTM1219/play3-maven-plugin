@@ -1,0 +1,89 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Selecting ${project.name}
+
+There are three ways of selecting this provider.
+
+$h3 Using project property.
+
+Add a `play3.version` project property with a value starting with `3.0.`.
+
+This is the simplest and recommended way because this property can be used
+to declare versions of Play! Framework dependencies.
+
+```
+<project>
+    ...
+    <properties>
+        ...
+        <play3.version>${play30LatestVersion}</play3.version>
+    </properties>
+    ...
+</project>
+```
+
+$h3 Using plugin configuration parameter.
+
+Add a `playVersion` parameter with a value starting with `3.0.` to the plugin configuration section.
+
+```
+<project>
+    ...
+    <build>
+        ...
+        <plugins>
+            ...
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    ...
+                    <playVersion>${play30LatestVersion}</playVersion>
+                </configuration>
+            </plugin>
+            ...
+        </plugins>
+    </build>
+    ...
+</project>
+```
+
+$h3 Provider as plugin dependency.
+
+Add the provider artifact as a plugin dependency.
+
+**Warning**:
+Only one provider can be added as a plugin dependency at a time. It will be selected regardless
+of the value of the `playVersion` plugin configuration parameter or `play3.version` project property.
+
+```
+<project>
+    ...
+    <build>
+        ...
+        <plugins>
+            ...
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <dependencies>
+                    <dependency>
+                        <groupId>${project.groupId}</groupId>
+                        <artifactId>${project.artifactId}</artifactId>
+                        <version>${project.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            ...
+        </plugins>
+    </build>
+    ...
+</project>
+```

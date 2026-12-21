@@ -1,0 +1,116 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Selecting ${project.name}
+
+This file watch service is selected automatically on machines with operating systems
+other than Linux, Windows, and Apple ones.
+
+If you want to force this service when it was not selected implicitly, there are three ways of doing so:
+
+$h4 - using project property.
+
+Add a `play3.fileWatchService` project property with value `polling`.
+
+This is the simplest and recommended way.
+
+```
+<project>
+    ...
+    <properties>
+        ...
+        <play3.fileWatchService>polling</play3.fileWatchService>
+    </properties>
+    ...
+</project>
+```
+
+$h4 - using plugin configuration parameter.
+
+Add a `fileWatchService` parameter with value `polling` to the plugin configuration section.
+
+```
+<project>
+    ...
+    <build>
+        ...
+        <plugins>
+            ...
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    ...
+                    <fileWatchService>polling</fileWatchService>
+                </configuration>
+            </plugin>
+            ...
+        </plugins>
+    </build>
+    ...
+</project>
+```
+
+$h4 - watch service as plugin dependency.
+
+Add the file watch service artifact as a plugin dependency.
+
+**Warning**:
+Only one file watch service can be added as a plugin dependency at a time. It will be selected
+regardless of the value of the `fileWatchService` plugin configuration parameter or
+`play3.fileWatchService` project property.
+
+```
+<project>
+    ...
+    <build>
+        ...
+        <plugins>
+            ...
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <dependencies>
+                    <dependency>
+                        <groupId>${project.groupId}</groupId>
+                        <artifactId>${project.artifactId}</artifactId>
+                        <version>${project.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            ...
+        </plugins>
+    </build>
+    ...
+</project>
+```
+
+$h2 Configuring ${project.name}
+
+This service has only one configuration parameter - `play3.pollInterval`.
+This is the poll interval in milliseconds. The default value is `1000` (1 second).
+
+It can be changed by adding `play3.pollInterval` to the project properties:
+
+```
+<project>
+    ...
+    <properties>
+        ...
+        <play3.pollInterval>500</play3.pollInterval>
+    </properties>
+    ...
+</project>
+```
+
+or directly to the Maven call:
+
+```
+mvn play3:run -Dplay3.pollInterval=500
+```

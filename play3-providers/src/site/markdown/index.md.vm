@@ -1,0 +1,16 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 About ${project.name}
+
+Built-in providers compatible with different Play! Framework versions.
+
+### Project Modules
+
+This project declares the following modules:
+
+| Name                                                                     | Description                        |
+|--------------------------------------------------------------------------|------------------------------------|
+| [Play! 3.x Provider for Play! 3.0.x](./play3-provider-play30/index.html) | Play! 3.x Provider for Play! 3.0.x |

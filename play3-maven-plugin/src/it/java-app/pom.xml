@@ -15,6 +15,7 @@
         <maven.compiler.release>17</maven.compiler.release>
         <scala.version>2.13.18</scala.version>
         <play.version>3.0.12</play.version>
+        <play-ebean.version>8.6.0</play-ebean.version>
         <play3.plugin.version>@project.version@</play3.plugin.version>
     </properties>
 
@@ -35,6 +36,12 @@
             <groupId>org.playframework</groupId>
             <artifactId>play-pekko-http-server_2.13</artifactId>
             <version>${play.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-ebean_2.13</artifactId>
+            <version>${play-ebean.version}</version>
         </dependency>
 
         <dependency>
@@ -73,6 +80,7 @@
                             <goal>template-compile</goal>
                             <goal>less-compile</goal>
                             <goal>closure-compile</goal>
+                            <goal>ebean-enhance</goal>
                         </goals>
                     </execution>
                     <execution>
@@ -163,6 +171,22 @@
                                 </condition>
                                 <fail if="play3.server.response.invalid"
                                       message="Unexpected response from Play server (see target/play3-server-response.html)" />
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-play3-ebean-enhance</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <exec executable="grep" failonerror="true">
+                                    <arg value="-q" />
+                                    <arg value="io/ebean/bean/EntityBean" />
+                                    <arg value="${project.build.outputDirectory}/models/Task.class" />
+                                </exec>
                             </target>
                         </configuration>
                     </execution>

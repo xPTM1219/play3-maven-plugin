@@ -1,0 +1,26 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Usage - general instructions
+
+$h3 Different Play! versions support
+
+Plugin supports Play! Framework 3.0.x only.
+
+See [Play! Framework 3.0.x usage](./usage-play30.html).
+
+$h3 Requirements
+
+The plugin requires Maven 3.9 or later and Java 17 or later.
+
+$h3 Building plugin SNAPSHOT versions locally
+
+Build and install the plugin in your local Maven repository:
+
+```
+mvn clean install
+```
+
+More info: http://maven.apache.org/guides/mini/guide-multiple-repositories.html

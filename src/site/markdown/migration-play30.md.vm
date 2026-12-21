@@ -1,0 +1,93 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Migration from Play! Framework 2.8.x to 3.0.x
+
+Check original [Play! Framework migration documentation](https://www.playframework.com/documentation/3.0.x/Migration30) first.
+
+$h3 Maven-related changes
+
+a) change Play! version property from
+
+```
+    <properties>
+        ...
+        <play2.version>2.8.x</play2.version>
+    </properties>
+```
+
+to
+
+```
+    <properties>
+        ...
+        <play3.version>${play30LatestVersion}</play3.version>
+    </properties>
+```
+
+b) change `groupId` of all Play! dependencies from `com.typesafe.play` to `org.playframework`
+
+```
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+```
+
+c) change HTTP server dependency from `play-akka-http-server_2.12` to `play-pekko-http-server_2.13`
+
+d) if using [Ebean](https://github.com/playframework/play-ebean/), add `org.playframework:play-ebean_2.13:8.6.0` dependency
+
+e) change plugin coordinates from
+
+```
+        <plugin>
+            <groupId>com.google.code.play2-maven-plugin</groupId>
+            <artifactId>play2-maven-plugin</artifactId>
+            <version>1.0.0-rc6-SNAPSHOT</version>
+            <extensions>true</extensions>
+        </plugin>
+```
+
+to
+
+```
+        <plugin>
+            <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+            <artifactId>play3-maven-plugin</artifactId>
+            <version>${project.version}</version>
+            <extensions>true</extensions>
+        </plugin>
+```
+
+f) replace the `sbt-compiler-maven-plugin` configuration with `scala-maven-plugin` (for Scala 2.13) or `maven-compiler-plugin` (for Java)
+
+```
+            <plugin>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>4.9.2</version>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>scala-compile-first</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+```
+
+g) rename plugin configuration properties from `play2.*` to `play3.*` and the plugin goal prefix from `play2` to `play3`
+
+h) remove the `enhance` goal from the plugin configuration. It is not available in Play 3.
+The `ebean-enhance` goal is available for Ebean entity classes.
+
+i) update generated templates that use `javax.inject` to `jakarta.inject`

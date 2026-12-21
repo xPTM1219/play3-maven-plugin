@@ -1,0 +1,37 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Default distribution
+
+Check original Play! Framework documentation first:
+
+- [Deploying](https://www.playframework.com/documentation/latest/Deploying)
+
+Distribution archive can be prepared by calling one of the two goals:
+
+- [play3:dist](play3-maven-plugin/dist-mojo.html) goal creates a distribution archive.
+
+- [play3:dist-exploded](play3-maven-plugin/dist-exploded-mojo.html) goal creates a distribution
+archive structure in the `target/dist` directory, for example for testing.
+
+Before calling any of the distribution tasks, the project must be packaged first (the jar file must
+be created).
+
+Creating a distribution archive:
+
+```
+mvn package play3:dist
+```
+
+Creating a distribution archive structure in a directory:
+
+```
+mvn package play3:dist-exploded
+```
+
+$h4 Creating a custom distribution archive
+
+If the above distribution goals are not sufficient, a custom distribution archive can be created.
+Read [documentation](./custom-distribution.html).

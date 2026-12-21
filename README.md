@@ -3,8 +3,9 @@
 Maven plugin for Play Framework 3.0.x.
 
 It provides the Play 2.x plugin goals ported to Play 3: routes compilation,
-template compilation, asset compilation (Less, CoffeeScript, Closure), `dist`,
-`dist-exploded`, `start`, `stop` and dev-mode `run`.
+template compilation, asset compilation (Less, CoffeeScript, Closure), Ebean
+entity enhancement (`ebean-enhance`), `dist`, `dist-exploded`, `start`, `stop`
+and dev-mode `run`.
 
 ## Coordinates
 
