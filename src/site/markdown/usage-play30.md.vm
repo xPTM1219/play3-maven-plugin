@@ -1,0 +1,301 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Usage - Play! Framework 3.0.x
+
+Simplest project file:
+
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>test</groupId>
+    <artifactId>test</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Play! Framework 3.0.x Maven Test Project</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <maven.compiler.release>17</maven.compiler.release>
+        <play3.version>${play30LatestVersion}</play3.version>
+        <scala.version>${scala213LatestVersion}</scala.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+            <version>${scala.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- default DI framework -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-guice_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- default SLF4J logging implementation, can be replaced by other -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-logback_2.13</artifactId>
+            <version>${play3.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- default HTTP server -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-pekko-http-server_2.13</artifactId>
+            <version>${play3.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>\${project.basedir}/app</sourceDirectory>
+        <testSourceDirectory>\${project.basedir}/test</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>\${project.basedir}/conf</directory>
+            </resource>
+            <resource>
+                <directory>\${project.basedir}/public</directory>
+                <targetPath>public</targetPath>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+            </plugin>
+
+            <plugin>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>4.9.2</version>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>scala-compile-first</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+```
+
+Example with optional dependencies and configuration options:
+
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>test</groupId>
+    <artifactId>test</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Play! Framework 3.0.x Maven Test Project</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <maven.compiler.release>17</maven.compiler.release>
+        <play3.version>${play30LatestVersion}</play3.version>
+        <play3-ebean.version>8.6.0</play3-ebean.version>
+        <scala.version>${scala213LatestVersion}</scala.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+            <version>${scala.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-guice_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- only if using default filters -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-filters-helpers_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- only if using JDBC -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-jdbc_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- only if using JDBC evolutions -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-jdbc-evolutions_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- only if using Java -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-java_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- only if using Java forms -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-java-forms_2.13</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <!-- only if using Ebean -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-ebean_2.13</artifactId>
+            <version>${play3-ebean.version}</version>
+        </dependency>
+
+        <!-- default SLF4J logging implementation, can be replaced by other -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-logback_2.13</artifactId>
+            <version>${play3.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- default HTTP server -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-pekko-http-server_2.13</artifactId>
+            <version>${play3.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- only if there are JUnit tests in the project -->
+        <dependency>
+            <groupId>org.playframework</groupId>
+            <artifactId>play-test_2.13</artifactId>
+            <version>${play3.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>\${project.basedir}/app</sourceDirectory>
+        <testSourceDirectory>\${project.basedir}/test</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>\${project.basedir}/conf</directory>
+            </resource>
+            <resource>
+                <directory>\${project.basedir}/public</directory>
+                <targetPath>public</targetPath>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <!-- only if using database evolutions -->
+                    <serverJvmArgs>-Dplay.evolutions.db.default.autoApply=true</serverJvmArgs>
+                </configuration>
+                <executions>
+                    <!-- only if there are assets in the project -->
+                    <execution>
+                        <id>default-play3-compile-assets</id>
+                        <goals>
+                            <goal>closure-compile</goal> <!-- only if precompiling js assets -->
+                            <goal>coffee-compile</goal> <!-- only if precompiling coffee assets -->
+                            <goal>less-compile</goal> <!-- only if precompiling less assets -->
+                        </goals>
+                    </execution>
+                    <!-- only if using Ebean -->
+                    <execution>
+                        <id>default-play3-enhance</id>
+                        <goals>
+                            <goal>ebean-enhance</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>4.9.2</version>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>scala-compile-first</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+```
+
+Note: the `enhance` goal of the Play 2.x plugin is not available in Play 3.
+Use `ebean-enhance` for Ebean entity classes.

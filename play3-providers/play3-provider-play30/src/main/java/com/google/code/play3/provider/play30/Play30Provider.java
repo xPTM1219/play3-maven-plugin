@@ -96,7 +96,7 @@ public class Play30Provider
     @Override
     public Play3EbeanEnhancer getEbeanEnhancer()
     {
-        return null;
+        return new Play30EbeanEnhancer();
     }
 
     /**

@@ -27,6 +27,7 @@ under the License.
 
     <name>Play! 3.x</name>
     <description>Play! 3.x Maven Plugin</description>
+    <url>https://github.com/xPTM1219/play3-maven-plugin</url>
     <inceptionYear>2026</inceptionYear>
 
     <licenses>
@@ -107,6 +108,33 @@ under the License.
 
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-project-info-reports-plugin</artifactId>
+                    <version>3.6.2</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-site-plugin</artifactId>
+                    <version>3.12.1</version>
+                    <configuration>
+                        <attributes>
+                            <assemblyPluginVersion>3.7.1</assemblyPluginVersion>
+                            <buildHelperPluginVersion>3.6.0</buildHelperPluginVersion>
+                            <scala213LatestVersion>2.13.18</scala213LatestVersion>
+                            <play30LatestVersion>3.0.12</play30LatestVersion>
+                        </attributes>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.apache.maven.doxia</groupId>
+                            <artifactId>doxia-module-markdown</artifactId>
+                            <version>1.11.1</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-invoker-plugin</artifactId>
                     <version>3.6.0</version>
                     <configuration>
@@ -182,5 +210,27 @@ under the License.
             </plugin>
         </plugins>
     </build>
+
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-project-info-reports-plugin</artifactId>
+                <version>3.6.2</version>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>dependencies</report>
+                            <report>dependency-info</report>
+                            <report>licenses</report>
+                            <report>modules</report>
+                            <report>plugins</report>
+                            <report>summary</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
 
 </project>

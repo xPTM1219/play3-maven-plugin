@@ -1,0 +1,86 @@
+#set($h1 = '#')
+#set($h2 = '##')
+#set($h3 = '###')
+#set($h4 = '####')
+
+$h2 Processing web assets
+
+Web assets can be static (unmanaged) or generated during the build (managed).
+Their location in the distribution archive is by convention inside the `public` directory,
+although this path can be configured.
+
+Unmanaged assets are files (for example images, CSS and JavaScript files), by convention located
+inside the `public` directory, which should be copied to the distribution archive without any
+processing.
+
+Managed assets are created during the build process by transforming other files (for example Less
+and CoffeeScript). Input files are located by convention inside the `app/assets` directory.
+
+In a Maven build, assets should be treated as resources. Below are described some build
+configurations.
+
+$h3 Static assets only
+
+The simplest case is a project with static assets only:
+
+```
+    <build>
+        ...
+        <resources>
+            ...
+            <resource>
+                <directory>\${basedir}/public</directory>
+                <targetPath>public</targetPath>
+            </resource>
+        </resources>
+    </build>
+```
+
+$h3 Processing CoffeeScript and Less files and using Google Closure Compiler
+
+This plugin contains three assets-processing goals:
+[coffee-compile](play3-maven-plugin/coffee-compile-mojo.html),
+[less-compile](play3-maven-plugin/less-compile-mojo.html)
+and [closure-compile](play3-maven-plugin/closure-compile-mojo.html).
+
+They implement a subset of the features of similar tasks used for assets processing in Play!
+Framework SBT builds.
+
+Maven configuration is simple. Add static assets as resources (as in the previous scenario) and
+dynamic assets processing goals:
+
+```
+    <build>
+        ...
+        <resources>
+            ...
+            <resource>
+                <directory>\${basedir}/public</directory>
+                <targetPath>public</targetPath>
+            </resource>
+        </resources>
+        ...
+        <plugins>
+            ...
+            <plugin>
+                <groupId>io.github.xptm1219.play3-maven-plugin</groupId>
+                <artifactId>play3-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <extensions>true</extensions>
+                <executions>
+                    ...
+                    <execution>
+                        <id>default-play3-compile-assets</id>
+                        <goals>
+                            <goal>closure-compile</goal> <!-- only if precompiling js assets -->
+                            <goal>coffee-compile</goal> <!-- only if precompiling coffee assets -->
+                            <goal>less-compile</goal> <!-- only if precompiling less assets -->
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            ...
+        </plugins>
+        ...
+    </build>
+```
