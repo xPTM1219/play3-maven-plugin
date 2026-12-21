@@ -122,6 +122,8 @@ under the License.
                         </filterProperties>
                         <extraArtifacts>
                             <extraArtifact>${project.groupId}:play3-provider-play30:${project.version}:jar</extraArtifact>
+                            <extraArtifact>${project.groupId}:play3-source-watcher-jdk7:${project.version}:jar</extraArtifact>
+                            <extraArtifact>${project.groupId}:play3-source-watcher-polling:${project.version}:jar</extraArtifact>
                         </extraArtifacts>
                         <showErrors>true</showErrors>
                         <streamLogs>true</streamLogs>
