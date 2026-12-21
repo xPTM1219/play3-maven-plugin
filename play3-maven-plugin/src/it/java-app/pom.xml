@@ -81,6 +81,90 @@
                             <goal>dist</goal>
                         </goals>
                     </execution>
+                    <execution>
+                        <id>play3-start</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                        <configuration>
+                            <prodSettings>http.port=${play3.test.port}</prodSettings>
+                            <startSynchro>true</startSynchro>
+                            <startTimeout>60000</startTimeout>
+                            <startCheckUrl>http://127.0.0.1:${play3.test.port}/</startCheckUrl>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>play3-stop</id>
+                        <phase>post-integration-test</phase>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>reserve-play3-port</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>reserve-network-port</goal>
+                        </goals>
+                        <configuration>
+                            <portNames>
+                                <portName>play3.test.port</portName>
+                            </portNames>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>fetch-play3-server-response</id>
+                        <phase>integration-test</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <delete file="${project.build.directory}/play3-server-response.html" />
+                                <get src="http://127.0.0.1:${play3.test.port}/"
+                                     dest="${project.build.directory}/play3-server-response.html"
+                                     ignoreerrors="true" />
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-play3-server-response</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <loadfile property="play3.server.response"
+                                          srcFile="${project.build.directory}/play3-server-response.html" />
+                                <condition property="play3.server.response.invalid">
+                                    <not>
+                                        <contains string="${play3.server.response}"
+                                                  substring="Hello from Play 3 Java" />
+                                    </not>
+                                </condition>
+                                <fail if="play3.server.response.invalid"
+                                      message="Unexpected response from Play server (see target/play3-server-response.html)" />
+                            </target>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 
