@@ -118,6 +118,7 @@
                         <configuration>
                             <portNames>
                                 <portName>play3.test.port</portName>
+                                <portName>play3.run.port</portName>
                             </portNames>
                         </configuration>
                     </execution>
@@ -162,6 +163,25 @@
                                 </condition>
                                 <fail if="play3.server.response.invalid"
                                       message="Unexpected response from Play server (see target/play3-server-response.html)" />
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>check-play3-run-dev-mode</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <exec executable="bash" failonerror="true">
+                                    <arg value="${project.basedir}/verify-run.sh" />
+                                    <arg value="${maven.home}/bin/mvn" />
+                                    <arg value="${settings.localRepository}" />
+                                    <arg value="${play3.run.port}" />
+                                    <arg value="${project.basedir}" />
+                                    <arg value="${project.build.directory}" />
+                                </exec>
                             </target>
                         </configuration>
                     </execution>

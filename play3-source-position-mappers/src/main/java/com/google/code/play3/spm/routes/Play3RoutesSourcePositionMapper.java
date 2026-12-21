@@ -57,11 +57,9 @@ public class Play3RoutesSourcePositionMapper extends AbstractPlay3SourcePosition
         File generatedFile = p.getFile();
         if ( generatedFile != null && generatedFile.isFile() )
         {
-            String[] generatedFileLines = readFileAsString( generatedFile ).split( "\n" );
-            if ( generatedFileLines[0].startsWith( Play3RoutesGeneratedSource.SOURCE_PREFIX ) // play 2.2.x - 2.3.x
-                || Arrays.asList( generatedFileLines ).contains( GENERATOR_LINE ) ) // play 2.4.x +
+            Play3RoutesGeneratedSource generatedSource = getGeneratedSource( generatedFile );
+            if ( generatedSource != null )
             {
-                Play3RoutesGeneratedSource generatedSource = new Play3RoutesGeneratedSource( generatedFileLines );
                 String sourceFileName = generatedSource.getSourceFileName();
                 if ( sourceFileName != null )
                 {
@@ -69,19 +67,44 @@ public class Play3RoutesSourcePositionMapper extends AbstractPlay3SourcePosition
                     if ( sourceFile.isFile() )
                     {
                         int sourceLine = generatedSource.mapLine( p.getLine() );
-                        String[] sourceFileLines = readFileAsString( sourceFile ).split( "\n" );
-                        if ( sourceFileLines.length >= sourceLine )
+                        if ( sourceLine > 0 )
                         {
-                            String sourceLineContent = sourceFileLines[sourceLine - 1];
-                            if ( sourceLineContent.endsWith( "\r" ) ) // remove trailing CR (on Windows)
+                            String[] sourceFileLines = readFileAsString( sourceFile ).split( "\n" );
+                            if ( sourceFileLines.length >= sourceLine )
                             {
-                                sourceLineContent = sourceLineContent.substring( 0, sourceLineContent.length() - 1 );
+                                String sourceLineContent = sourceFileLines[sourceLine - 1];
+                                if ( sourceLineContent.endsWith( "\r" ) ) // remove trailing CR (on Windows)
+                                {
+                                    sourceLineContent = sourceLineContent.substring( 0, sourceLineContent.length() - 1 );
+                                }
+                                result = new Play3RoutesSourcePosition( sourceLine, sourceLineContent, sourceFile );
                             }
-                            result = new Play3RoutesSourcePosition( sourceLine, sourceLineContent, sourceFile );
                         }
                     }
                 }
             }
+        }
+        return result;
+    }
+
+    /**
+     * Returns parsed generated routes source file.
+     *
+     * @param generatedFile a file to parse
+     * @return generated routes source, or {@code null} when the file is not recognized as generated from {@code routes}
+     *         file
+     * @throws IOException I/O exception during generated source file reading
+     */
+    public Play3RoutesGeneratedSource getGeneratedSource( File generatedFile ) throws IOException
+    {
+        Play3RoutesGeneratedSource result = null;
+
+        String[] generatedFileLines = readFileAsString( generatedFile ).split( "\n" );
+        if ( generatedFileLines.length > 0
+            && ( generatedFileLines[0].startsWith( Play3RoutesGeneratedSource.SOURCE_PREFIX ) // play 2.2.x - 2.3.x
+                || Arrays.asList( generatedFileLines ).contains( GENERATOR_LINE ) ) ) // play 2.4.x +
+        {
+            result = new Play3RoutesGeneratedSource( generatedFileLines );
         }
         return result;
     }

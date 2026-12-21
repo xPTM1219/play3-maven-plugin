@@ -17,9 +17,30 @@
 
 package com.google.code.play3.provider.play30;
 
+import java.io.File;
+import java.lang.reflect.Method;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+import java.util.List;
+
+import play.core.Build;
+import play.core.BuildLink;
+import play.core.server.ReloadableServer;
+
 import com.google.code.play3.provider.api.Play3DevServer;
 import com.google.code.play3.provider.api.Play3Runner;
 import com.google.code.play3.provider.api.Play3RunnerConfiguration;
+
+import com.google.code.play3.provider.play30.run.AssetsClassLoader;
+import com.google.code.play3.provider.play30.run.NamedURLClassLoader;
+import com.google.code.play3.provider.play30.run.Reloader;
+import com.google.code.play3.provider.play30.run.ReloaderApplicationClassLoaderProvider;
+import com.google.code.play3.provider.play30.run.ReloaderPlayDevServer;
+import com.google.code.play3.provider.play30.run.ServerStartException;
+
+import play.runsupport.classloader.DelegatingClassLoader;
 
 /**
  * Play! 3.0.x runner.
@@ -27,6 +48,8 @@ import com.google.code.play3.provider.api.Play3RunnerConfiguration;
 public class Play30Runner
     implements Play3Runner
 {
+    private static final String DEV_SERVER_MAIN_CLASS = "play.core.server.DevServerStart";
+
     private static final String PROD_SERVER_MAIN_CLASS = "play.core.server.ProdServerStart";
 
     /**
@@ -63,7 +86,70 @@ public class Play30Runner
     public Play3DevServer runInDevMode( Play3RunnerConfiguration configuration )
         throws Throwable
     {
-        throw new UnsupportedOperationException( "Dev mode is not implemented yet" );
+        ClassLoader buildLoader = Reloader.class.getClassLoader();
+        ClassLoader commonClassLoader = commonClassLoader( configuration.getDependencyClasspath() );
+        ReloaderApplicationClassLoaderProvider applicationClassLoaderProvider =
+            new ReloaderApplicationClassLoaderProvider();
+        ClassLoader delegatingLoader =
+            new DelegatingClassLoader( commonClassLoader, Build.sharedClasses, buildLoader,
+                                       applicationClassLoaderProvider );
+        ClassLoader applicationLoader =
+            new NamedURLClassLoader( "PlayDependencyClassLoader",
+                                     Reloader.toUrls( configuration.getDependencyClasspath() ), delegatingLoader );
+        ClassLoader assetsLoader =
+            new AssetsClassLoader( applicationLoader, configuration.getAssetsPrefix(),
+                                   configuration.getAssetsDirectory() );
+
+        Reloader reloader =
+            new Reloader( configuration.getBuildLink(), assetsLoader, configuration.getBaseDirectory(),
+                          configuration.getOutputDirectories(), configuration.getDevSettings() );
+        applicationClassLoaderProvider.setReloader( reloader );
+
+        try
+        {
+            Class<?> mainClass = applicationLoader.loadClass( DEV_SERVER_MAIN_CLASS );
+            String mainMethod = configuration.getHttpPort() != null ? "mainDevHttpMode" : "mainDevOnlyHttpsMode";
+            int port =
+                configuration.getHttpPort() != null ? configuration.getHttpPort().intValue()
+                                : configuration.getHttpsPort().intValue();
+            String httpAddress = configuration.getHttpAddress();
+            Method mainDev = mainClass.getMethod( mainMethod, BuildLink.class, Integer.TYPE, String.class );
+            ReloadableServer server = (ReloadableServer) mainDev.invoke( null, reloader, port, httpAddress );
+
+            return new ReloaderPlayDevServer( server, reloader );
+        }
+        catch ( Throwable t )
+        {
+            if ( "play.core.server.ServerListenException".equals( getRootCause( t ).getClass().getName() ) )
+            {
+                throw new ServerStartException( t );
+            }
+            throw t;
+        }
+    }
+
+    private Throwable getRootCause( Throwable t )
+    {
+        return t.getCause() == null ? t : getRootCause( t.getCause() );
+    }
+
+    private ClassLoader commonClassLoader( List<File> classpath )
+        throws MalformedURLException
+    {
+        List<URL> commonClasspath = new ArrayList<URL>( 1 );
+        for ( File depFile: classpath )
+        {
+            String name = depFile.getName();
+            if ( name.startsWith( "h2-" ) )
+            {
+                commonClasspath.add( depFile.toURI().toURL() );
+            }
+        }
+
+        // sun.misc.Launcher$ExtClassLoader
+        ClassLoader parent = ClassLoader.getSystemClassLoader().getParent();
+
+        return new URLClassLoader( commonClasspath.toArray( new URL[commonClasspath.size()] ), parent );
     }
 
 }

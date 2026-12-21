@@ -40,6 +40,12 @@ under the License.
     <dependencies>
         <dependency>
             <groupId>org.playframework</groupId>
+            <artifactId>play-build-link</artifactId>
+            <version>${play3.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.playframework</groupId>
             <artifactId>play-routes-compiler_2.13</artifactId>
             <version>${play3.version}</version>
         </dependency>
@@ -82,5 +88,19 @@ under the License.
             <version>19.6.0</version> <!-- version used by play-ebean 8.6.0 -->
         </dependency>
     </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-checkstyle-plugin</artifactId>
+                    <configuration>
+                        <excludes>play/runsupport/classloader/*</excludes>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
 </project>

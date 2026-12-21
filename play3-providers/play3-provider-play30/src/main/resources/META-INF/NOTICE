@@ -5,3 +5,7 @@ which is licensed under the Apache 2 license.
 Details:
 - Template import lists copied from play.TemplateImports in play-build-link
   https://github.com/playframework/playframework/tree/3.0.12/dev-mode/play-build-link/src/main/java/play/TemplateImports.java
+- src/main/java/play/runsupport/classloader/ApplicationClassLoaderProvider.java
+- src/main/java/play/runsupport/classloader/DelegatingClassLoader.java
+  both copied from
+  https://github.com/playframework/playframework/tree/3.0.x/dev-mode/play-run-support/src/main/java/play/runsupport/classloader

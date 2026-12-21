@@ -20,7 +20,12 @@ package com.google.code.play3.spm.routes;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-class Play3RoutesGeneratedSource
+/**
+ * Play! Framework generated routes source file.
+ *
+ * Provides the original routes file name and mapping from generated source lines to routes file lines.
+ */
+public class Play3RoutesGeneratedSource
 {
     static final String SOURCE_PREFIX = "// @SOURCE:";
 
@@ -28,11 +33,21 @@ class Play3RoutesGeneratedSource
 
     private String[] lines; // generated file lines
 
-    Play3RoutesGeneratedSource( String[] lines )
+    /**
+     * Creates generated routes source.
+     *
+     * @param lines generated file lines
+     */
+    public Play3RoutesGeneratedSource( String[] lines )
     {
         this.lines = lines;
     }
 
+    /**
+     * Returns the original routes file name from the {@code // @SOURCE:} line.
+     *
+     * @return routes file name or {@code null} when not found
+     */
     public String getSourceFileName()
     {
         String result = null;
@@ -47,11 +62,18 @@ class Play3RoutesGeneratedSource
         return result;
     }
 
+    /**
+     * Maps a generated source line number to the routes file line number.
+     *
+     * @param generatedLine one-based generated source line number
+     * @return one-based routes file line number, or {@code -1} when no marker is found
+     */
     public int mapLine( int generatedLine )
     {
         int result = -1;
 
-        for ( int i = generatedLine/* - 1*/; i > 3; i-- )
+        int start = Math.min( generatedLine - 1, lines.length - 1 );
+        for ( int i = start; i >= 0; i-- )
         {
             String line = lines[ i ];
             Matcher matcher = LINE_MARKER.matcher( line );
